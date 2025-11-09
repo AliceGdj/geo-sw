@@ -1,1 +1,73 @@
 @import "tailwindcss";
+@tailwind utilities;
+
+@theme {
+  --color-red-custom: #dd1145;
+  --color-orange-custom: #d57b67;
+  --color-yellow-custom: #fac882;
+  --padding-right-mobile-custom: 1rem;
+  --padding-right-desktop-custom: 10rem;
+}
+
+@layer base {
+  body {
+    @apply bg-[url("@/assets/space-background.png")];
+    @apply text-white text-xs;
+  }
+  nav {
+    @apply bg-[url("@/assets/mobile-banner-background.png")];
+    @apply bg-cover bg-center bg-no-repeat;
+  }
+
+  h1 {
+    @apply text-xl font-bold uppercase p-2;
+  }
+  h2 {
+    @apply text-base p-2;
+  }
+  button {
+    @apply rounded p-2 bg-white text-black;
+  }
+  @media (min-width: 640px) {
+    body {
+      @apply text-white text-sm;
+    }
+    nav {
+      @apply bg-[url("@/assets/desktop-banner-background.png")];
+    }
+    h1 {
+      @apply text-5xl p-1;
+    }
+    h2 {
+      @apply text-xl p-1;
+    }
+  }
+}
+@utility planetChip {
+  background-color: var(--color-yellow-custom);
+  color: black;
+  font-size: var(--text-base);
+  flex: none;
+  border-radius: 0.5rem;
+  width: 5rem;
+  padding: 0.2rem;
+  text-align: center;
+  @media (min-width: 768px) {
+    padding: 0.5rem 1rem;
+    font-size: var(--text-base);
+    width: 10rem;
+  }
+}
+@utility filterButton {
+  background-color: transparent;
+  cursor: pointer;
+  color: white;
+  gap: 1rem;
+  display: flex;
+  place-items: center;
+  margin-top: 0.5rem;
+  margin-right: var(--padding-right-mobile-custom);
+  @media (min-width: 768px) {
+    margin-right: var(--padding-right-desktop-custom);
+  }
+}
