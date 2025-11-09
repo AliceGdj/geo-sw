@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import type { Planet, PlanetsResponse } from "./types";
+import type { Planet, PlanetsResponse } from "@/types";
 
 export default function App() {
   const [page, setPage] = useState(1);
@@ -21,7 +21,7 @@ export default function App() {
 
   return (
     <div>
-      <h1>Geo SW</h1>
+      <h1 className="text-3xl font-bold underline">Geo SW</h1>
       {isPending && <div>Loading...</div>}
       {!isPending && (
         <>
